@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoVault • Upload</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="logo"></span> PhotoVault</a>
+
+      <a class="link" href="index.html">Browse</a>
+      <a class="link" href="upload.html">Upload</a>
+      <a class="link" href="profile.html">Profile</a>
+      <a class="link" href="info.html">Info</a>
+
+      <div class="spacer"></div>
+      <div id="navUser"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between; align-items:flex-end">
+        <div>
+          <h2 style="margin:0 0 6px">Upload a Photo</h2>
+          <p class="muted" style="margin:0">Saved in your browser (IndexedDB). Keep images reasonably sized.</p>
+        </div>
+        <a class="btn" href="index.html">Back to Gallery</a>
+      </div>
+
+      <div class="upload-layout">
+        <div>
+          <div id="drop" class="dropzone-lg">
+            <input id="file" type="file" accept="image/*" hidden />
+
+            <div id="dropEmpty" class="drop-empty">
+              <div class="drop-icon">⬆️</div>
+              <div class="drop-title">Drag & drop your photo here</div>
+              <div class="muted">or click to choose a file</div>
+            </div>
+
+            <div id="dropPreview" class="drop-preview" style="display:none">
+              <img id="previewImg" alt="" />
+            </div>
+          </div>
+
+          <div class="upload-meta">
+            <div class="muted">Selected file</div>
+            <div id="fileInfo" class="file-info">No photo selected</div>
+
+            <div class="row" style="margin-top:10px">
+              <button id="removeBtn" class="btn danger" type="button" disabled>Remove photo</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="uploadForm" class="form" style="max-width:none">
+          <div>
+            <div class="muted" style="margin-bottom:6px">Title</div>
+            <input id="title" class="input" placeholder="e.g., My Holiday Photo" />
+          </div>
+
+          <div>
+            <div class="muted" style="margin-bottom:6px">Description</div>
+            <textarea id="description" class="input" placeholder="Write a short description..."></textarea>
+          </div>
+
+          <div>
+            <div class="muted" style="margin-bottom:6px">Tags</div>
+            <input id="tags" class="input" placeholder="e.g., travel, family, summer" />
+            <div class="help">Separate tags with commas.</div>
+          </div>
+
+          <button id="uploadBtn" class="btn success" type="submit" disabled>Upload Photo</button>
+          <div id="msg" class="help"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
